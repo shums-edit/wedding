@@ -74,6 +74,7 @@ h2{font-size:2rem;margin-bottom:1rem;color:var(--emerald)}
 .prog{margin:2rem auto;display:grid;gap:1.2rem}
 .prog div{border-top:1px solid rgba(201,162,75,.5);padding-top:1rem}
 .prog b{display:block;font-size:1.7rem;color:var(--goldlt);font-weight:600}
+.vn{display:inline-block;margin-top:.2rem;font-size:1.5rem;font-weight:600;color:var(--ivory)}
 .btn{display:inline-block;margin-top:.6rem;padding:.75rem 1.6rem;border-radius:99px;background:var(--gold);color:var(--deep);font-weight:600;text-decoration:none;font-size:1.15rem;border:0;cursor:pointer;font-family:inherit}
 .btn.o{background:transparent;color:var(--emerald);border:1.5px solid var(--emerald)}
 .cd{display:flex;justify-content:center;gap:.7rem;margin-top:2.6rem}
@@ -91,6 +92,15 @@ h2{font-size:2rem;margin-bottom:1rem;color:var(--emerald)}
 footer{padding:3rem 1.4rem 4rem;text-align:center;background:var(--deep);color:var(--goldlt);font-style:italic;font-size:1.25rem}
 footer .ar{display:block;font-size:1.8rem;font-style:normal;margin-bottom:.6rem}
 
+.bis-img{display:block;margin:0 auto;width:min(78vw,420px);height:auto}
+.hasimg{font-size:0!important;line-height:0}
+
+.petals{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.petal{position:absolute;top:-60px;opacity:.85;will-change:transform;animation:fall var(--d) linear forwards}
+.petal i{display:block;width:100%;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat;animation:sway var(--w) ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate3d(var(--dx),calc(100vh + 120px),0) rotate(var(--r))}}
+@keyframes sway{from{transform:translateX(-16px) rotate(-25deg)}to{transform:translateX(16px) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01s!important}
   .frame{transform:none}
@@ -103,17 +113,18 @@ footer .ar{display:block;font-size:1.8rem;font-style:normal;margin-bottom:.6rem}
 <div class="gate" id="gate">
   <div class="half l"></div><div class="half r"></div>
   <div class="seal-wrap">
-    <div class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="ar gate-bism"><img class="bis-img" src="bismillah.png" alt="Bismillah ir-Rahman ir-Rahim" onload="this.parentNode.classList.add('hasimg')" onerror="this.remove()">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <button class="seal" id="seal" aria-label="Open the invitation">A &amp; A</button>
     <p>Tap to open your invitation</p>
   </div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
+<div class="petals" id="petals" aria-hidden="true"></div>
 <main>
 <section class="dark hero">
   <div class="wrap">
-    <div class="bism" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="bism" lang="ar"><img class="bis-img" src="bismillah.png" alt="Bismillah ir-Rahman ir-Rahim" onload="this.parentNode.classList.add('hasimg')" onerror="this.remove()">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <p class="lead">You are warmly invited to the Nikaah of</p>
     <h1 class="names">Ayesha<span class="amp">&amp;</span>Amir</h1>
     <div class="rule"></div>
@@ -150,11 +161,10 @@ footer .ar{display:block;font-size:1.8rem;font-style:normal;margin-bottom:.6rem}
     <h2>The programme</h2>
     <div class="date">17 December<small>Thursday, 2026</small></div>
     <div class="prog">
-      <div><b>Nikaah</b>After Namaz-e-Asr</div>
+      <div><b>Nikaah</b>After Namaz-e-Asr<br><span class="vn">Madina Masjid</span><br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Madina+Masjid/@22.5555941,88.3543985,545m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3a027705a2a90f31:0x663a1efe6718ef8c!8m2!3d22.5555941!4d88.3543985!16s%2Fg%2F1ydntz0ck?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D">Open in Maps</a></div>
       <div><b>Dinner</b><span id="dinner"></span></div>
-      <div><b>Venue</b>Rida Palace<br>8A, Tiljala Ln, Park Circus, Ballygunge,<br>Kolkata – 700017</div>
+      <div><b>Dinner venue</b><span class="vn">Rida Palace</span><br>8A, Tiljala Ln, Park Circus, Ballygunge,<br>Kolkata – 700017<br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rida+Palace+8A+Tiljala+Lane+Park+Circus+Kolkata+700017">Open in Maps</a></div>
     </div>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rida+Palace+8A+Tiljala+Lane+Park+Circus+Kolkata+700017">Open in Google Maps</a>
     <div class="cd" id="cd" aria-live="off"></div>
   </div>
 </section>
@@ -168,15 +178,10 @@ footer .ar{display:block;font-size:1.8rem;font-style:normal;margin-bottom:.6rem}
 </section>
 </main>
 
-<footer>
-  <span class="ar" lang="ar">جزاكم الله خيراً</span>
-  Your presence and duas will complete our joy.
-</footer>
-
 <script>
 /* ===== EDIT HERE ===== */
 const CFG = {
-  dinner: "8:00 PM",
+  dinner: "8:30 PM",
   countdownTo: "2026-12-17T15:30:00+05:30",   // Nikaah, approx. after Asr (IST)
   rsvp: [
     ["Farhan Farooque Khan","8356926829"],
@@ -192,7 +197,7 @@ document.getElementById('dinner').textContent = CFG.dinner;
 document.getElementById('rsvp').innerHTML = CFG.rsvp.map(([n,p]) =>
   `<li><div><strong>${n}</strong><span>+91 ${p}</span></div><div class="acts">
    <a class="btn o" href="tel:+91${p}">Call</a>
-   <a class="btn" target="_blank" rel="noopener" href="https://wa.me/91${p}?text=${encodeURIComponent('Assalamu alaikum, I will attend the Nikaah on 17 December.')}">WhatsApp</a></div></li>`).join('');
+   <a class="btn" target="_blank" rel="noopener" href="https://wa.me/91${p}">WhatsApp</a></div></li>`).join('');
 
 /* Countdown */
 const cd = document.getElementById('cd'), target = new Date(CFG.countdownTo).getTime();
@@ -230,6 +235,24 @@ function pop(){
     if(P.length || performance.now() < t0 + 900) requestAnimationFrame(f); else x.clearRect(0,0,W,H);
   })();
 }
+
+
+/* Flower shower: a few flowers fall once the guest scrolls past the first page */
+(function(){
+  const box=document.getElementById('petals'), cols=['#e58aa3','#d4688a','#f0b3c3','#e4c77a','#f6d6df'];
+  const svg=c=>'url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'>"+[0,72,144,216,288].map(a=>"<ellipse rx='15' ry='26' cy='-24' fill='"+c+"' transform='rotate("+a+")'/>").join('')+"<circle r='9' fill='#c9a24b'/></svg>")+'")';
+  let n=0;
+  function drop(){
+    if(document.hidden||scrollY<innerHeight*.7||n>=9) return;
+    const p=document.createElement('div'), s=20+Math.random()*16, i=document.createElement('i');
+    p.className='petal'; n++;
+    p.style.cssText='left:'+(Math.random()*94)+'%;width:'+s+'px;height:'+s+'px;--d:'+(9+Math.random()*6)+'s;--dx:'+((Math.random()-.5)*160)+'px;--r:'+((Math.random()-.5)*540)+'deg';
+    i.style.cssText='--w:'+(2+Math.random()*2)+'s;background-image:'+svg(cols[Math.floor(Math.random()*cols.length)]);
+    p.appendChild(i); box.appendChild(p);
+    p.addEventListener('animationend',()=>{p.remove();n--;});
+  }
+  setInterval(drop,1100);
+})();
 
 /* Open the gate */
 document.getElementById('seal').addEventListener('click', () => {
